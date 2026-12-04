@@ -1,0 +1,35 @@
+{
+  "name": "@-reddacted-/react-ui",
+  "version": "0.4.0",
+  "description": "Themed React UI: theming system, Button, Modal, Drawer, Tooltip, DropdownMenu, Tabs, Table, Pagination, Accordion, Card, Stack, Badge, Tag, Spinner, Skeleton, PageStatus, NavBar, ColorPicker, grouped toasts (imperative, REST or GraphQL fetch) and rui-* classes for native elements",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18"
+  },
+  "dependencies": {
+    "@-reddacted-/react-hooks": "^0.3.0",
+    "@floating-ui/dom": "^1.8.0",
+    "react-colorful": "^5.6.1"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.1",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "~5.8.3"
+  }
+}

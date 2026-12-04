@@ -1,0 +1,4 @@
+.claude/plans/
+node_modules/
+dist/
+*.tgz

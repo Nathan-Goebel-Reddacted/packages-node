@@ -1,0 +1,21 @@
+{
+  "name": "@-reddacted-/action-result",
+  "version": "0.1.0",
+  "description": "Result pattern with typed error reasons for TypeScript projects",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "tsc"
+  },
+  "devDependencies": {
+    "typescript": "~5.8.3"
+  }
+}

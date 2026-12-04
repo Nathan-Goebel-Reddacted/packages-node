@@ -1,0 +1,24 @@
+{
+  "name": "@-reddacted-/random-things",
+  "version": "0.2.0",
+  "description": "Miscellaneous UI bits: pure-CSS coffee machine loader controlled from TypeScript",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./coffee-loader.css": "./dist/coffee-loader/coffee-loader.css"
+  },
+  "files": ["dist", "demo"],
+  "sideEffects": ["*.css"],
+  "scripts": {
+    "build": "tsc && node -e \"require('fs').cpSync('src/coffee-loader/coffee-loader.css','dist/coffee-loader/coffee-loader.css')\"",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "~5.8.3"
+  }
+}

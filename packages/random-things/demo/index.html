@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Coffee loader — demo</title>
+    <link rel="stylesheet" href="../dist/coffee-loader/coffee-loader.css" />
+    <style>
+      :root {
+        --litha-green: #005c35;
+        --litha-white: #ffffff;
+        color-scheme: light;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: system-ui, sans-serif;
+        background: var(--litha-white);
+        color: #1b1b1b;
+        display: grid;
+        place-items: center;
+        padding: clamp(1rem, 4vw, 3rem);
+      }
+      main {
+        width: min(100%, 40rem);
+        display: grid;
+        gap: 1.5rem;
+        justify-items: center;
+        text-align: center;
+      }
+      h1 { margin: 0; color: var(--litha-green); font-size: clamp(1.4rem, 5vw, 2rem); }
+      p { margin: 0; line-height: 1.5; }
+      .stage {
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        justify-content: center;
+        align-items: center;
+        padding: 1.5rem;
+        border: 2px solid var(--litha-green);
+        border-radius: 1rem;
+      }
+      .controls { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
+      button {
+        font: inherit;
+        padding: 0.6rem 1rem;
+        min-height: 44px;
+        border: 2px solid var(--litha-green);
+        border-radius: 999px;
+        background: var(--litha-white);
+        color: var(--litha-green);
+        cursor: pointer;
+      }
+      button:hover { background: var(--litha-green); color: var(--litha-white); }
+      button:focus-visible, input:focus-visible { outline: 3px solid #f2b705; outline-offset: 2px; }
+      label { display: grid; gap: 0.25rem; width: min(100%, 20rem); }
+      input[type="range"] { width: 100%; accent-color: var(--litha-green); }
+      #status { font-family: ui-monospace, monospace; font-size: 1.1rem; }
+      .note { font-size: 0.9rem; color: #555; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Coffee loader</h1>
+      <p>A framework-free loader: start it, stop it, or drive it with real progress from 0 to 100&nbsp;%.</p>
+
+      <div class="stage">
+        <div id="host"></div>
+        <div id="ssr" title="Rendered from coffeeLoaderMarkup(), then attach()"></div>
+      </div>
+
+      <div class="controls">
+        <button type="button" data-action="start">Start (indeterminate)</button>
+        <button type="button" data-action="simulate">Simulate real progress</button>
+        <button type="button" data-action="complete">Complete</button>
+        <button type="button" data-action="reset">Stop</button>
+      </div>
+
+      <label>
+        Manual progress
+        <input id="progress" type="range" min="0" max="100" value="0" />
+      </label>
+
+      <p id="status" aria-live="polite"></p>
+      <p class="note">
+        With <code>prefers-reduced-motion: reduce</code>, the loop and transitions are disabled.
+      </p>
+    </main>
+
+    <script type="module">
+      import { CoffeeLoader, coffeeLoaderMarkup } from "../dist/index.js";
+
+      // Same markup a server would render: it animates through CSS alone, then attach() takes over.
+      document.getElementById("ssr").innerHTML = coffeeLoaderMarkup({ state: "loading", size: "96px", theme: "litha" });
+      CoffeeLoader.attach(document.querySelector("#ssr .coffee-loader"));
+
+      const loader = new CoffeeLoader({
+        size: "min(50vw, 200px)",
+        label: "Brewing coffee",
+        theme: "litha",
+      }).mount(document.getElementById("host"));
+
+      const status = document.getElementById("status");
+      const slider = document.getElementById("progress");
+      let timer;
+
+      const render = () => {
+        status.textContent =
+          loader.state === "loading" ? "Loading…" : `${loader.state} · ${Math.round(loader.progress * 100)} %`;
+      };
+      const stopSimulation = () => clearInterval(timer);
+
+      document.querySelector(".controls").addEventListener("click", (event) => {
+        const action = event.target.closest("button")?.dataset.action;
+        if (!action) return;
+        stopSimulation();
+        if (action === "simulate") {
+          loader.reset();
+          timer = setInterval(() => {
+            loader.setProgress(loader.progress + Math.random() * 0.12);
+            slider.value = String(Math.round(loader.progress * 100));
+            render();
+            if (loader.state === "done") stopSimulation();
+          }, 400);
+        } else {
+          loader[action]();
+        }
+        render();
+      });
+
+      slider.addEventListener("input", () => {
+        stopSimulation();
+        loader.setProgress(slider.value / 100);
+        render();
+      });
+
+      render();
+    </script>
+  </body>
+</html>
