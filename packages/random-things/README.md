@@ -4,7 +4,7 @@ Miscellaneous UI bits. For now: a coffee machine loader, animated in **pure CSS*
 
 ![Coffee loader](https://cdn.jsdelivr.net/npm/@-reddacted-/random-things/demo/coffee-loader.gif)
 
-**Live demo:** https://&lt;github-user&gt;.github.io/&lt;repo&gt;/
+**Live demo:** https://nathan-goebel-reddacted.github.io/packages-node/
 
 Framework-free: a single class plus one stylesheet, usable from plain JavaScript, React, Vue, Twig…
 
